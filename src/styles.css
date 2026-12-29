@@ -1,14 +1,14 @@
 :root {
   color-scheme: dark;
-  --bg: #06111d;
-  --bg-2: #0a1b2e;
-  --panel: #0e243b;
-  --panel-2: #12304c;
-  --line: #1d4468;
-  --text: #e7f3ff;
-  --muted: #8eabc8;
-  --accent: #3db4ff;
-  --accent-2: #7ad7ff;
+  --bg: #090b11;
+  --bg-2: #12151f;
+  --panel: #171b26;
+  --panel-2: #212533;
+  --line: #30323d;
+  --text: #faf5ed;
+  --muted: #abb0be;
+  --accent: #edbc76;
+  --accent-2: #ffda95;
   --buy: #3ee0a2;
   --sell: #ff7b93;
   --warn: #f5c15d;
@@ -23,8 +23,8 @@
 html, body, #root { min-height: 100%; margin: 0; max-width: 100%; overflow-x: hidden; }
 body {
   background:
-    radial-gradient(1200px 500px at 10% -10%, rgba(61, 180, 255, 0.16), transparent 55%),
-    radial-gradient(900px 400px at 100% 0%, rgba(20, 90, 160, 0.22), transparent 50%),
+    radial-gradient(1200px 500px at 10% -10%, rgba(243, 192, 110, 0.16), transparent 55%),
+    radial-gradient(900px 400px at 100% 0%, rgba(80, 71, 120, 0.22), transparent 50%),
     var(--bg);
 }
 a { color: var(--accent-2); text-decoration: none; }
@@ -35,7 +35,7 @@ code, pre, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
 .topbar {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 16px 24px; border-bottom: 1px solid var(--line);
-  background: rgba(6, 17, 29, 0.86); backdrop-filter: blur(16px);
+  background: rgba(9, 11, 17, 0.86); backdrop-filter: blur(16px);
   position: sticky; top: 0; z-index: 10;
 }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--text); }
@@ -43,7 +43,7 @@ code, pre, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
 .brand strong { display: block; letter-spacing: 0.04em; }
 .brand-mark {
   width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-  background: linear-gradient(145deg, #1d6fb8, #0b2d4d); color: white; font-weight: 700;
+  background: #a23232; color: white; font-weight: 700;
 }
 .nav { display: flex; gap: 8px; }
 .nav a {
@@ -59,7 +59,7 @@ code, pre, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
 .primary, .wallet-btn, .ghost, .tabs button {
   border: 0; border-radius: 12px; padding: 10px 14px; cursor: pointer;
 }
-.primary { background: linear-gradient(180deg, #4cbcff, #1f7fd0); color: #041018; font-weight: 700; }
+.primary { background: var(--accent-2); color: #041018; font-weight: 700; }
 .primary:disabled { opacity: 0.5; cursor: not-allowed; }
 .primary.inline { display: inline-flex; }
 .wallet-btn, .ghost { background: var(--panel); color: var(--text); border: 1px solid var(--line); }
@@ -68,7 +68,7 @@ code, pre, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
 .page { width: min(1180px, calc(100% - 32px)); margin: 24px auto 48px; display: grid; gap: 18px; min-width: 0; }
 .page.narrow { width: min(820px, calc(100% - 32px)); }
 .hero-strip, .panel, .featured-card, .config-banner {
-  background: linear-gradient(180deg, rgba(18, 48, 76, 0.92), rgba(10, 27, 46, 0.96));
+  background: #131620;
   border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
   min-width: 0; max-width: 100%;
 }
@@ -79,7 +79,7 @@ h1 span, h2 span { color: var(--accent-2); font-weight: 600; }
 .stat-grid, .featured-metrics, .facts { display: grid; gap: 12px; }
 .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .stat-grid article, .featured-metrics div, .facts div {
-  background: rgba(6, 17, 29, 0.45); border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+  background: rgba(9, 11, 17, 0.45); border: 1px solid var(--line); border-radius: 14px; padding: 12px;
 }
 .stat-grid span, .featured-metrics span, .facts dt { display: block; color: var(--muted); font-size: 12px; }
 .stat-grid strong, .featured-metrics strong, .facts dd {
@@ -99,20 +99,20 @@ h1 span, h2 span { color: var(--accent-2); font-weight: 600; }
 }
 .progress-meta { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--muted); }
 .progress-track { height: 10px; border-radius: 999px; background: #163552; overflow: hidden; border: 1px solid #2a5d86; }
-.progress-fill { height: 100%; background: linear-gradient(90deg, #1f7fd0, #7ad7ff); }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #dc745e, #ffda95); }
 .table-wrap { overflow-x: auto; max-width: 100%; min-width: 0; -webkit-overflow-scrolling: touch; }
 table { width: 100%; min-width: 680px; border-collapse: collapse; }
 .leader-cards { display: none; gap: 12px; }
 .leader-card {
   display: grid; gap: 12px; color: var(--text);
   border: 1px solid var(--line); border-radius: 16px; padding: 12px;
-  background: rgba(6, 17, 29, 0.45);
+  background: rgba(9, 11, 17, 0.45);
 }
 th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--line); }
 th { color: var(--muted); font-size: 12px; font-weight: 600; }
 .token-link { display: flex; align-items: center; gap: 10px; color: var(--text); }
 .token-link small { display: block; color: var(--muted); }
-.featured-row { background: rgba(61, 180, 255, 0.06); }
+.featured-row { background: rgba(243, 192, 110, 0.06); }
 .status-1 { color: var(--accent-2); }
 .status-2 { color: var(--warn); }
 .status-3 { color: var(--buy); }
@@ -120,7 +120,7 @@ th { color: var(--muted); font-size: 12px; font-weight: 600; }
 label { display: grid; gap: 6px; color: var(--muted); }
 input, textarea, select {
   width: 100%; border-radius: 12px; border: 1px solid var(--line);
-  background: #071827; color: var(--text); padding: 12px;
+  background: #0c0e16; color: var(--text); padding: 12px;
 }
 .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
 .preset.active { color: var(--buy); border-color: #1f7a58; }
@@ -133,7 +133,7 @@ input, textarea, select {
 .facts.compact div { padding: 10px; }
 .steps { padding-left: 18px; display: grid; gap: 10px; }
 pre {
-  overflow: auto; background: #071827; border: 1px solid var(--line);
+  overflow: auto; background: #0c0e16; border: 1px solid var(--line);
   border-radius: 12px; padding: 14px;
 }
 .footer {
@@ -172,4 +172,108 @@ pre {
   .trade-panel { position: static; }
   .page, .page.narrow { width: calc(100% - 20px); }
   pre, .facts dd, p, h1, h2, .lede { overflow-wrap: anywhere; }
+}
+
+/* Moonlit hanok */
+body { line-height: 1.5; font-size: 15px; overflow-wrap: anywhere; }
+.topbar, .footer { padding-inline: max(20px, (100% - 1180px)/2); }
+.brand-mark, .brand strong, h1, h2, summary { font-family: Georgia, "Times New Roman", serif; }
+.brand-mark { border: 3px double #efb588; border-radius: 8px; font-size: 19px; }
+.brand small { font-size: 11px; }
+.nav a.active, .nav a:hover { color: var(--accent-2); background: #ffd68f10; }
+.primary, .ghost, .wallet-btn, .tabs button { min-height: 44px; border-radius: 9px; }
+.primary { justify-content: center; text-align: center; }
+.primary:hover:not(:disabled), .ghost:hover, .leader-card:hover { filter: brightness(1.15); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.page { grid-template-columns: minmax(0,1fr); }
+.hero-strip {
+  display: flex;
+  align-items: center;
+  min-height: clamp(320px, 32vw, 408px);
+  padding: 4.5%;
+  background: linear-gradient(90deg,#070a13ed, #090c17ab 34%, transparent 62%),
+    url('/giwa-night.webp') center 17% / cover;
+  border-color: #66513d;
+}
+.eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .16em; }
+.hero-copy h1 { font-size: clamp(46px,6vw,82px); line-height: 1.09; letter-spacing: -.05em; }
+.hero-copy em { font-style: normal; color: var(--accent-2); }
+.hero-copy p:not(.eyebrow) { color: #e0e1ea; font-size: 17px; }
+.hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 26px; }
+.hero-actions .primary { padding-inline: 20px; }
+.stat-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; }
+.stat-grid article, .featured-metrics div { background: none; border: none; border-radius: 0; padding: 6px 18px; }
+.stat-grid article + article { border-left: 1px solid var(--line); }
+.stat-grid strong { font-size: 19px; }
+.featured-card { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; background: linear-gradient(115deg,#221c20,#12151f 56%); }
+.featured-card .primary { grid-area: 1/2; }
+.featured-card > :is(.featured-metrics,.progress,.muted) { grid-column: 1/-1; margin: 0; }
+.featured-metrics div { padding: 0; }
+.featured-id p, .featured-id h2, .trade-panel p, .facts, .narrow > p, .narrow > h1 { margin: 0; }
+.featured-id p:not(.eyebrow), .fee-note, .config-banner p, .footer, .trade-panel p, .progress-meta { font-size: 13px; color: var(--muted); }
+.featured-id h2 { font-size: 26px; }
+.featured-id h2 span, .featured-id h1 span { font: 600 14px monospace; }
+.progress-meta { gap: 12px; }
+.progress-track { background: #292c39; border: none; height: 7px; }
+.panel-head { margin-bottom: 16px; gap: 10px; }
+.panel-head h2 { margin: 0 auto 0 0; font-size: 26px; }
+.panel-head input { max-width: 290px; padding: 10px; }
+input::placeholder, textarea::placeholder { color: #9499a9; }
+.status { display: inline-block; }
+.config-banner > div { flex: 1; }
+.facts div { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.facts dd { margin: 0; text-align: right; font-size: 14px; }
+.facts dt { flex-shrink: 0; max-width: 46%; }
+.token-main .featured-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); margin: 26px 0; }
+.token-main .facts { margin-block: 18px; }
+.tabs button.active { color: var(--buy); background: #14352e; outline-color: currentColor; }
+.tabs button.active:last-child { color: var(--sell); background: #402331; }
+.trade-panel .form-error { color: var(--danger); }
+.dialog { min-width: 0; max-height: 90dvh; overflow: auto; }
+.dialog-backdrop { grid-template-columns: minmax(0,1fr); }
+.dialog-actions, .wallet-cluster, .footer { flex-wrap: wrap; }
+.narrow { line-height: 1.65; }
+.narrow > h1 { font-size: clamp(32px,5vw,48px); line-height: 1.12; }
+.narrow > .eyebrow { margin-top: 12px; }
+.form-panel { gap: 20px; }
+.draft { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+label { color: #d6d6dc; font-size: 14px; }
+input, textarea, select { min-width: 0; font-size: 16px; }
+.steps { list-style: decimal-leading-zero; padding-left: 36px; }
+.steps li { padding: 8px; }
+.steps li::marker { color: var(--accent); font: bold 16px monospace; }
+summary { cursor: pointer; font-weight: bold; font-size: 21px; }
+details[open] summary { margin-bottom: 16px; }
+.banner.error { margin: 10px auto; width: min(1180px, 94%); background: #3d2028; font-size: 13px; }
+@media (max-width:900px) {
+  .topbar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 12px; position: static; }
+  .wallet-cluster { grid-area: 1/2; justify-content: end; max-width: 48vw; }
+  .nav { grid-column: 1/-1; }
+  .nav a { flex: 1; text-align: center; }
+  .footer { flex-direction: column; align-items: start; }
+  .page { margin-top: 14px; gap: 14px; }
+  .hero-copy p:not(.eyebrow) { font-size: 14px; }
+}
+@media (max-width:660px) {
+  .hero-strip { background: linear-gradient(0deg,#090c16 8%,#090c16ed 34%,transparent 68%),url('/giwa-night.webp') 85% top / auto 75% no-repeat; min-height: clamp(440px,95vw,540px); align-items: end; padding: 20px; }
+  .hero-copy h1 { font-size: clamp(34px,11vw,56px); }
+  .hero-actions { gap: 15px; margin-top: 16px; font-size: 14px; flex-wrap: wrap; }
+  .hero-actions .primary { padding-inline: 12px; }
+  .hero-copy p:not(.eyebrow) { margin-block: 8px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; row-gap: 10px; }
+  .stat-grid article { padding: 4px 10px; }
+  .stat-grid article:nth-child(3) { border: none; }
+  .stat-grid strong { font-size: 16px; }
+  .panel, .featured-card, .config-banner { padding: 15px; }
+  .featured-card { display: flex; align-items: stretch; }
+  .featured-id { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px; }
+  .featured-id h2 { font-size: 21px; }
+  .featured-id h1 { font-size: 26px; }
+  .featured-id p:not(.eyebrow) { font-size: 11px; }
+  .panel-head input { order: 3; max-width: none; }
+  .brand { gap: 6px; font-size: 13px; }
+  .brand small { font-size: 10px; }
+  .wallet-cluster button { padding-inline: 9px; font-size: 13px; }
+  .network-pill { font-size: 10px; padding: 0; border: 0; }
+  .dialog-actions button { width: 100%; }
 }

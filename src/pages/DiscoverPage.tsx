@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Identicon } from "../components/Identicon";
 import { ProgressBar } from "../components/ProgressBar";
@@ -7,6 +8,12 @@ import { formatAmount, formatBps, formatWeth, shortAddress, statusLabel } from "
 
 export function DiscoverPage() {
   const market = useMarket();
+  const [query, setQuery] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
+  const term = query.trim().toLowerCase().replace(/^\$/, "");
+  const results = market.tokens
+    .map((token, index) => ({ token, rank: index + 1 }))
+    .filter(({ token }) => [token.name, token.symbol, token.token].some(value => value.toLowerCase().includes(term)));
   const featured = market.tokens.find((token) => token.featured) ?? market.tokens[0];
   const totalVolume = market.tokens.reduce((sum, token) => sum + token.wethVolume, 0n);
   const bonding = market.tokens.filter((token) => token.state.status === 1).length;
@@ -14,14 +21,16 @@ export function DiscoverPage() {
   return (
     <div className="page">
       <section className="hero-strip">
-        <div>
-          <p className="eyebrow">Live GIWA Sepolia feed</p>
-          <h1>Discover bonding-curve launches</h1>
-          <p className="lede">
-            Real on-chain state for config #{APP.configId.toString()} — no wallet required. Quotes and
-            signatures stay in preview until you confirm.
-          </p>
+        <div className="hero-copy">
+          <p className="eyebrow">GIWA Sepolia · Testnet</p>
+          <h1>GIWA <em>PUMP</em></h1>
+          <p>Discover and launch memecoins on GIWA.<br />Explore markets without a wallet.</p>
+          <div className="hero-actions">
+            <Link className="primary" to="/create">＋ Create token</Link>
+            <Link to="/guide">Read guide →</Link>
+          </div>
         </div>
+      </section>
         <div className="stat-grid">
           <article>
             <span>Tokens</span>
@@ -40,45 +49,15 @@ export function DiscoverPage() {
             <strong>{market.blockNumber?.toString() ?? "…"}</strong>
           </article>
         </div>
-      </section>
 
       {market.error ? <p className="banner error">{market.error}</p> : null}
-
-      {market.config ? (
-        <section className="config-banner">
-          <div>
-            <span className="eyebrow">Registered launch config</span>
-            <h2>
-              Config #{market.config.configId.toString()} · {market.config.enabled ? "Enabled" : "Disabled"}
-            </h2>
-            <p>
-              Operator {shortAddress(market.config.identity.owner, 6)} · trade fee{" "}
-              {formatBps(market.config.tradeFeeBps)} · graduation target{" "}
-              {formatWeth(market.config.config.migrationQuoteThreshold, 2)}
-            </p>
-          </div>
-          <div className="fee-note">
-            Preferred owner fee {APP.preferredOwnerFeePercent}% is{" "}
-            {market.config.preferredFeeSupported ? "supported" : "not on this immutable config"}. Live
-            trade fee is {market.config.tradeFeePercent}%.
-          </div>
-        </section>
-      ) : (
-        <section className="config-banner">
-          <div>
-            <span className="eyebrow">Registered launch config</span>
-            <h2>Config #{APP.configId.toString()}</h2>
-            <p>Operator {shortAddress(APP.operator, 6)} · saved launch stays visible while the fee snapshot syncs.</p>
-          </div>
-        </section>
-      )}
 
       {featured ? (
         <section className="featured-card">
           <div className="featured-id">
             <Identicon seed={featured.token} label={featured.symbol} />
             <div>
-              <p className="eyebrow">Featured live token</p>
+              <p className="eyebrow">Featured token</p>
               <h2>
                 {featured.name} <span>${featured.symbol}</span>
               </h2>
@@ -107,9 +86,10 @@ export function DiscoverPage() {
               <strong>{featured.provisional ? "Syncing" : statusLabel(featured.state.status)}</strong>
             </div>
           </div>
-          <ProgressBar progressBps={featured.progressBps} />
+          {featured.provisional ? <span className="muted">Waiting for curve data…</span> :
+            <ProgressBar progressBps={featured.progressBps} />}
           <Link className="primary inline" to={`/token/${featured.token}`}>
-            Open {featured.symbol} market
+            Open market →
           </Link>
         </section>
       ) : null}
@@ -117,8 +97,13 @@ export function DiscoverPage() {
       <section className="panel">
         <div className="panel-head">
           <h2>Leaderboard</h2>
-          <button type="button" className="ghost" onClick={() => void market.reload()}>
-            Refresh
+          <input type="search" aria-label="Search tokens" placeholder="Name, ticker or address" value={query}
+            onChange={event => setQuery(event.target.value)} />
+          <button type="button" className="ghost" disabled={refreshing} onClick={async () => {
+            setRefreshing(true);
+            try { await market.reload(); } finally { setRefreshing(false); }
+          }}>
+            {refreshing ? "Updating…" : "↻ Refresh"}
           </button>
         </div>
         {market.loading && market.tokens.length === 0 ? (
@@ -130,15 +115,16 @@ export function DiscoverPage() {
               : `No config #${APP.configId.toString()} launches found yet.`}
           </p>
         ) : (
+          results.length === 0 ? <p role="status">No matches. <button className="ghost" onClick={() => setQuery("")}>Clear search</button></p> :
           <>
           <div className="leader-cards">
-            {market.tokens.map((token, index) => (
+            {results.map(({ token, rank }) => (
               <Link key={token.token} to={`/token/${token.token}`} className="leader-card">
                 <div className="token-link">
                   <Identicon seed={token.token} label={token.symbol} />
                   <span>
                     <strong>
-                      {index + 1}. {token.name}
+                      {rank}. {token.name}
                     </strong>
                     <small>
                       ${token.symbol}
@@ -148,7 +134,7 @@ export function DiscoverPage() {
                 </div>
                 <dl className="facts compact">
                   <div>
-                    <dt>Price</dt>
+                    <dt>Price (WETH)</dt>
                     <dd>{token.provisional ? "Syncing" : token.priceWeth ? token.priceWeth.toExponential(3) : "—"}</dd>
                   </div>
                   <div>
@@ -160,7 +146,7 @@ export function DiscoverPage() {
                     <dd>{token.provisional ? "Syncing" : formatAmount(token.wethReserve, 18, 6)}</dd>
                   </div>
                   <div>
-                    <dt>Volume</dt>
+                    <dt>Volume (WETH)</dt>
                     <dd>{token.provisional ? "Syncing" : formatAmount(token.wethVolume, 18, 4)}</dd>
                   </div>
                   <div>
@@ -177,17 +163,17 @@ export function DiscoverPage() {
                 <tr>
                   <th>#</th>
                   <th>Token</th>
-                  <th>Price</th>
+                  <th>Price (WETH)</th>
                   <th>Progress</th>
                   <th>WETH reserve</th>
-                  <th>Volume</th>
+                  <th>Volume (WETH)</th>
                   <th>Status</th>
                 </tr>
               </thead>
               <tbody>
-                {market.tokens.map((token, index) => (
+                {results.map(({ token, rank }) => (
                   <tr key={token.token} className={token.featured ? "featured-row" : undefined}>
-                    <td>{index + 1}</td>
+                    <td>{rank}</td>
                     <td>
                       <Link to={`/token/${token.token}`} className="token-link">
                         <Identicon seed={token.token} label={token.symbol} />
@@ -217,6 +203,35 @@ export function DiscoverPage() {
           </>
         )}
       </section>
+      {market.config ? (
+        <section className="config-banner">
+          <div>
+            <span className="eyebrow">Registered launch config</span>
+            <h2>
+              Config #{market.config.configId.toString()} · {market.config.enabled ? "Enabled" : "Disabled"}
+            </h2>
+            <p>
+              Operator {shortAddress(market.config.identity.owner, 6)} · trade fee{" "}
+              {formatBps(market.config.tradeFeeBps)} · graduation target{" "}
+              {formatWeth(market.config.config.migrationQuoteThreshold, 2)}
+            </p>
+          </div>
+          <div className="fee-note">
+            Preferred owner fee {APP.preferredOwnerFeePercent}% is{" "}
+            {market.config.preferredFeeSupported ? "supported" : "not on this immutable config"}. Live
+            trade fee is {market.config.tradeFeePercent}%.
+          </div>
+        </section>
+      ) : (
+        <section className="config-banner">
+          <div>
+            <span className="eyebrow">Registered launch config</span>
+            <h2>Config #{APP.configId.toString()}</h2>
+            <p>Operator {shortAddress(APP.operator, 6)} · saved launch stays visible while the fee snapshot syncs.</p>
+          </div>
+        </section>
+      )}
+
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import type { WalletState } from "../App";
+import { Identicon } from "../components/Identicon";
 import { ReviewDialog } from "../components/ReviewDialog";
 import {
   parseLaunchReceipt,
@@ -90,12 +91,16 @@ export function CreatePage({
       </p>
 
       <section className="panel form-panel">
+        <div className="token-link draft">
+          <Identicon seed={symbol} label={symbol || "?"} />
+          <div><strong>{name.trim() || "Token name"}</strong><small>${symbol.trim() || "SYMBOL"} · Draft</small></div>
+        </div>
         <label>
-          Token name
+          Token name (2–32 characters)
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="River Otter" maxLength={32} />
         </label>
         <label>
-          Symbol
+          Symbol (2–12 letters or digits)
           <input
             value={symbol}
             onChange={(e) => setSymbol(e.target.value.toUpperCase())}
@@ -104,7 +109,7 @@ export function CreatePage({
           />
         </label>
         <label>
-          Description
+          Description · {description.length}/240
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}

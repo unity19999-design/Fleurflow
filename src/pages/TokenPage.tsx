@@ -295,18 +295,17 @@ export function TokenPage({
             <strong>{market.provisional ? "Syncing" : statusLabel(market.state.status)}</strong>
           </div>
         </div>
-        <ProgressBar
-          progressBps={market.provisional ? 0 : market.progressBps}
-          label={
-            market.provisional
-              ? "Graduation · syncing live curve"
-              : `Graduation · ${formatWeth(market.progressCurrent, 6)} / ${formatWeth(market.progressTarget, 4)}`
-          }
-        />
-        <p className="muted">
-          Snapshot block {market.asOfBlock.toString()} · fee {formatBps(market.state.currentFeeBps)} ·
-          creator {shortAddress(market.creator, 6)}
-        </p>
+        {market.provisional ? <p className="muted">Waiting for curve data…</p> : (
+          <>
+            <ProgressBar progressBps={market.progressBps}
+              label={`Graduation · ${formatWeth(market.progressCurrent, 6)} / ${formatWeth(market.progressTarget, 4)}`} />
+            <dl className="facts">
+              <div><dt>Snapshot block</dt><dd>{market.asOfBlock.toString()}</dd></div>
+              <div><dt>Current fee</dt><dd>{formatBps(market.state.currentFeeBps)}</dd></div>
+              <div><dt>Creator</dt><dd>{shortAddress(market.creator, 6)}</dd></div>
+            </dl>
+          </>
+        )}
         {market.state.status === 2 ? (
           <button type="button" className="primary" onClick={() => setReview({ kind: "migrate" })}>
             Preview migration
@@ -323,9 +322,11 @@ export function TokenPage({
       </section>
 
       <aside className="panel trade-panel">
+        <h2>Trade <span>${market.symbol}</span></h2>
         <div className="tabs">
           <button
             type="button"
+            aria-pressed={direction === "buy"}
             className={direction === "buy" ? "active" : ""}
             onClick={() => {
               setDirection("buy");
@@ -336,6 +337,7 @@ export function TokenPage({
           </button>
           <button
             type="button"
+            aria-pressed={direction === "sell"}
             className={direction === "sell" ? "active" : ""}
             onClick={() => {
               setDirection("sell");

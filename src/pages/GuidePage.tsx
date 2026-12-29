@@ -1,10 +1,11 @@
+import { Link } from "react-router-dom";
 import { APP, CHAIN_ID, CORE, EXPLORER_URL, LAUNCH, RPC_URL } from "../lib/config";
 
 export function GuidePage() {
   return (
     <div className="page narrow">
       <p className="eyebrow">GIWA Sepolia testnet</p>
-      <h1>Walkthrough and local setup</h1>
+      <h1>Getting started</h1>
       <p className="lede">
         GIWA PUMP runs entirely on GIWA Sepolia. Test ETH has no value. Every create, wrap, approve,
         buy, sell, and migrate stays in preview until you confirm in your wallet.
@@ -29,7 +30,7 @@ export function GuidePage() {
             .
           </li>
           <li>
-            Open <strong>Gradient Goblin (GOBLIN)</strong> from Discover. Curve buys spend WETH, so wrap
+            Open <Link to={`/token/${APP.featured.token}`}>Gradient Goblin (GOBLIN)</Link> from Discover. Curve buys spend WETH, so wrap
             ETH first if your WETH balance is short.
           </li>
           <li>
@@ -37,7 +38,7 @@ export function GuidePage() {
             then confirm only if the preview looks right.
           </li>
           <li>
-            Launch a new token from Create. The form uses registered config #{APP.configId.toString()} and
+            Launch a new token from <Link to="/create">Create</Link>. The form uses registered config #{APP.configId.toString()} and
             shows the creation fee and policy before any signature.
           </li>
           <li>
@@ -47,20 +48,20 @@ export function GuidePage() {
         </ol>
       </section>
 
-      <section className="panel">
-        <h2>Local setup</h2>
-        <pre>{`git clone <this-repo>
-cd giwa-pump
+      <details className="panel">
+        <summary>Local setup</summary>
+        <pre>{`git clone https://github.com/unity19999-design/Fleurflow.git
+cd Fleurflow
 npm install
 npm run dev`}</pre>
         <p>
           The app pins <code>@ammora-protocol/sdk@0.4.4</code> and reads the SDK catalog{" "}
           <code>giwaSepoliaAutoRouteDeployment</code>. Production build: <code>npm run build</code>.
         </p>
-      </section>
+      </details>
 
-      <section className="panel">
-        <h2>Network and deployment</h2>
+      <details className="panel">
+        <summary>Network and deployment</summary>
         <dl className="facts">
           <div>
             <dt>Chain</dt>
@@ -101,7 +102,7 @@ npm run dev`}</pre>
             </dd>
           </div>
         </dl>
-      </section>
+      </details>
     </div>
   );
 }
