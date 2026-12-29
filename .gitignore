@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+*.local
+.ammora-start.lock
+.env
+.env.*
+!.env.example
